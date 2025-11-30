@@ -1,6 +1,24 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
-  }
+    "target": "esnext",
+    "module": "esnext",
+    "lib": ["esnext"],
+    "allowJs": true,
+    "jsx": "react-native",
+    "strict": true,
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+
+    "ignoreDeprecations": "6.0",
+
+    "paths": {
+      "@src/*": ["./src/*"],
+      "@assets/*": ["./assets/*"],
+      "@components/*": ["./src/components/*"],
+      "@screens/*": ["./src/screens/*"],
+      "@icons/*": ["./assets/icons/*"]
+    }
+  },
+  "include": ["src", "assets", "metro.config.js", "jest.setup.js"]
 }

@@ -1,20 +1,34 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+// App.tsx
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import OwnersList from "./src/screens/OwnersList";
+import OwnerDetail from "./src/screens/OwnerDetail";
+import { FavoritesProvider } from "./src/context/FavoriteContext";
+import { MasterProvider } from "./src/context/MasterContext";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <MasterProvider>
+      <FavoritesProvider>
+        <NavigationContainer>
+          <Stack.Navigator initialRouteName="OwnersList">
+            <Stack.Screen
+              name="OwnersList"
+              component={OwnersList}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="OwnerDetail"
+              component={OwnerDetail}
+              options={{ headerShown: false }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </FavoritesProvider>
+    </MasterProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
