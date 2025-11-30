@@ -28,10 +28,6 @@ Backend repository: master-owner-api
 - Scalable for large lists (FlatList, windowing)
 - SVG icons supported via react-native-svg
 
-### Testing
-- Jest + React Native Testing Library
-- Testable logic (useFavorites, useMaster, API client)
-
 ---
 
 ## Tech Stack
@@ -41,7 +37,6 @@ Backend repository: master-owner-api
 - React Navigation (native stack)
 - AsyncStorage
 - react-native-svg
-- Jest + Testing Library
 
 ---
 
