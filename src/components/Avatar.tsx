@@ -5,7 +5,7 @@ import { COLORS } from "@src/theme";
 
 type Props = {
   initials: string;
-  size?: number; // width & height
+  size?: number;
   borderWidth?: number;
   borderColor?: string;
   backgroundColor?: string;

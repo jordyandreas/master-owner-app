@@ -8,7 +8,6 @@ export default function useFavorites() {
     throw new Error("useFavorites() must be used within <FavoritesProvider>");
   }
 
-  // Keep API shape compatible with your previous hook
   return {
     favorites: ctx.favorites,
     isFavorite: ctx.isFavorite,

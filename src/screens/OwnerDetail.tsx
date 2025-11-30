@@ -42,7 +42,7 @@ export default function OwnerDetail({ route, navigation }: any) {
   async function handleMakeMaster() {
     if (!owner) return;
     try {
-      await makeMaster(owner.id); // call context helper - will call API + refresh
+      await makeMaster(owner.id);
       Alert.alert("Success", `${owner.name} is now master`);
     } catch (e) {
       console.warn(e);
@@ -59,7 +59,6 @@ export default function OwnerDetail({ route, navigation }: any) {
       </SafeAreaView>
     );
 
-  // derive first / last name (simple split)
   const parts = (owner.name || "").split(" ");
   const firstName = parts[0] ?? "";
   const lastName = parts.slice(1).join(" ") ?? "";
@@ -225,7 +224,6 @@ const styles = StyleSheet.create({
   },
   ownerRow: { flexDirection: "row", alignItems: "center" },
 
-  // Avatar inside owner card (56x56) with border & semi-transparent colors
   avatarWrap: {
     width: 56,
     height: 56,

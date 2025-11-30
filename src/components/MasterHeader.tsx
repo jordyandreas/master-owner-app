@@ -20,12 +20,11 @@ export default function MasterHeader({
 
   return (
     <View style={styles.row}>
-      {/* Avatar with green ring like Figma */}
       <Avatar
         initials={initials}
         size={40}
         borderWidth={1.5}
-        borderColor={"#2EBE9A"} // same green used previously
+        borderColor={"#2EBE9A"}
         backgroundColor={COLORS.white}
         textColor={"#2EBE9A"}
       />

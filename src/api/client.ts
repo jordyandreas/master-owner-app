@@ -1,34 +1,18 @@
 // src/api/client.ts
 import { Platform } from "react-native";
-
-// --------------------------------------------
-// Base URL Logic
-// --------------------------------------------
 function getBaseUrl() {
-  // If you're testing on a physical device:
-  // 1) Replace the LAN_IP below with your computer's IP address
-  // 2) Uncomment the return line at the bottom
-
-  const LAN_IP = "<YOUR_LAN_IP_IF_ON_DEVICE>"; // e.g. 192.168.1.42
+  const LAN_IP = "<YOUR_LAN_IP_IF_ON_DEVICE>";
 
   if (Platform.OS === "android") {
-    // Android emulator -> "localhost" on host = "10.0.2.2"
     return "http://10.0.2.2:4000";
   }
 
-  // iOS simulator can use localhost
   return "http://localhost:4000";
-
-  // For physical device, uncomment this:
-  // return `http://${LAN_IP}:4000`;
 }
 
 export const BASE = getBaseUrl();
 console.log("[API] Base URL =", BASE);
 
-// --------------------------------------------
-// Helper: Fetch with Timeout + Good Logging
-// --------------------------------------------
 async function fetchJSON(url: string, opts?: RequestInit) {
   console.log(`[API] → FETCH ${opts?.method ?? "GET"} ${url}`);
 
@@ -50,10 +34,8 @@ async function fetchJSON(url: string, opts?: RequestInit) {
       throw new Error(message);
     }
 
-    // Parse JSON safely
     const data = await response.json();
 
-    // Log meaningfully
     if (Array.isArray((data as any)?.items)) {
       console.log("[API] ← ITEMS COUNT", data.items.length);
     } else {
@@ -68,10 +50,6 @@ async function fetchJSON(url: string, opts?: RequestInit) {
     clearTimeout(timeout);
   }
 }
-
-// --------------------------------------------
-// Endpoints
-// --------------------------------------------
 
 // GET /owners
 export async function fetchOwners(params?: {

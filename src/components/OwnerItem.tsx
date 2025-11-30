@@ -41,8 +41,8 @@ export default function OwnerItem({
           initials={initials}
           size={44}
           borderWidth={1.35}
-          borderColor={"rgba(255,255,255,0.3)"} // #FFF 30%
-          backgroundColor={"rgba(0,0,0,0.2)"} // #000 20%
+          borderColor={"rgba(255,255,255,0.3)"}
+          backgroundColor={"rgba(0,0,0,0.2)"}
           textColor={"#FFFFFF"}
         />
 

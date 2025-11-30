@@ -47,13 +47,11 @@ export default function OwnersList({ navigation }: any) {
     load();
   }, [load]);
 
-  // Animated rotation value for dropdown icon
   const rotate = useMemo(
     () => new Animated.Value(sortOrder === "asc" ? 0 : 1),
     [sortOrder]
   );
 
-  // Update rotation when sortOrder changes
   useEffect(() => {
     Animated.timing(rotate, {
       toValue: sortOrder === "asc" ? 0 : 1,
@@ -62,7 +60,6 @@ export default function OwnersList({ navigation }: any) {
     }).start();
   }, [sortOrder, rotate]);
 
-  // toggle asc/desc
   function toggleSortOrder() {
     setSortOrder((s) => (s === "asc" ? "desc" : "asc"));
   }
@@ -100,10 +97,9 @@ export default function OwnersList({ navigation }: any) {
     );
   }
 
-  // icon rotation interpolation
   const rotateInterpolate = rotate.interpolate({
     inputRange: [0, 1],
-    outputRange: ["0deg", "180deg"], // arrow flips up/down with order
+    outputRange: ["0deg", "180deg"],
   });
 
   return (
@@ -113,7 +109,6 @@ export default function OwnersList({ navigation }: any) {
         <MasterHeader masterName={masterName ?? null} />
       </View>
 
-      {/* Title row: "Owners List" left, sort control right */}
       <View style={styles.titleRow}>
         <Text style={styles.sectionTitle}>Owners List</Text>
 

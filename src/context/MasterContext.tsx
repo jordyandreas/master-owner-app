@@ -39,12 +39,10 @@ export function MasterProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // provider function to call backend and refresh local master state
   const makeMaster = useCallback(
     async (id: string) => {
       try {
         await apiSetMaster(id, true);
-        // After successful request, refresh the master info
         await refresh();
       } catch (err) {
         console.warn("MasterProvider: makeMaster failed", err);
